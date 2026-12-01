@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "ts-node src/solution.ts example.txt",
+    "start": "ts-node src/solution.ts",
+    "solved": "sh -c 'ts-node solved/$0/solution.ts $1'"
   },
   "repository": {
     "type": "git",

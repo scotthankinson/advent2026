@@ -15,13 +15,11 @@ advent2026/
 │   ├── example.txt   # Example input for testing
 │   └── solution.ts   # Solution code
 ├── solved/           # Completed solutions
-│   └── day01/
-│       ├── input.txt       # Puzzle input
-│       ├── pt1.txt         # Part 1 description
-│       ├── pt2.txt         # Part 2 description
-│       ├── example.txt     # Test input
-│       ├── solution.ts     # Working solution
-│       └── test.ts         # Automated tests
+│   └── dayXX/
+│       ├── input.txt
+│       ├── example.txt
+│       └── solution.ts
+├── template/         # Clean starting files for a new day
 └── CLAUDE.md         # Development conventions
 ```
 
@@ -29,7 +27,7 @@ advent2026/
 
 | Day | Part 1 | Part 2 | Notes |
 |-----|--------|--------|-------|
-| | | | |
+| [1](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | |
 
 ## Running Solutions
 
@@ -40,20 +38,14 @@ npm install
 
 ### Run a Solution
 ```bash
-# Run current day's solution
-npx ts-node src/solution.ts
+# Run current day's solution (src/input.txt)
+npm start
 
-# Run with example input for testing
-npx ts-node src/solution.ts example.txt
+# Run with example input (src/example.txt)
+npm test
 
 # Run a completed day
-npx ts-node solved/day01/solution.ts
-```
-
-### Run Tests
-```bash
-# Run automated tests for a completed day
-npx ts-node solved/day01/test.ts
+npm run solved day01               # or: npm run solved day01 example.txt
 ```
 
 ## Development Workflow
@@ -61,17 +53,17 @@ npx ts-node solved/day01/test.ts
 1. Copy puzzle input into `src/input.txt`
 2. Copy example from puzzle description into `src/example.txt`
 3. Implement solution in `src/solution.ts`
-4. Test with example: `npx ts-node src/solution.ts example.txt`
+4. Test with example: `npm test`
 5. Verify example output matches expected results
-6. Run on actual input: `npx ts-node src/solution.ts`
+6. Run on actual input: `npm start`
 7. Submit answer
-8. Move completed solution to `solved/dayXX/`
+8. Move `src/*` to `solved/dayXX/`, then copy `template/*` back into `src/`
 
 ## Tech Stack
 
 - **Language**: TypeScript
 - **Runtime**: Node.js with ts-node
-- **Testing**: Custom test harness using execSync
+- **Testing**: Run against the puzzle's example input and compare by eye
 
 ## Notes
 

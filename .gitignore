@@ -36,3 +36,7 @@ npm-debug.log*
 # Test coverage
 coverage/
 .nyc_output/
+
+# Advent of Code puzzle inputs (not redistributable)
+input.txt
+!template/input.txt
