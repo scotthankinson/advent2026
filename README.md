@@ -28,6 +28,7 @@ advent2026/
 | Day | Part 1 | Part 2 | Notes |
 |-----|--------|--------|-------|
 | [1](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | |
+| [2](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | Fulminating Farmland — greedy reorder is just reverse wheel from red (`rvbgyo`) |
 
 ## Running Solutions
 
