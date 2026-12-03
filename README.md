@@ -29,6 +29,7 @@ advent2026/
 |-----|--------|--------|-------|
 | [1](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | |
 | [2](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | Fulminating Farmland — greedy reorder is just reverse wheel from red (`rvbgyo`) |
+| [3](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ | Foggy Forest — rotated squares via edge vectors with `dx, dy ≥ 1` so each square is counted once |
 
 ## Running Solutions
 
