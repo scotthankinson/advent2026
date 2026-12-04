@@ -30,6 +30,7 @@ advent2026/
 | [1](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | |
 | [2](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | Fulminating Farmland — greedy reorder is just reverse wheel from red (`rvbgyo`) |
 | [3](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ | Foggy Forest — rotated squares via edge vectors with `dx, dy ≥ 1` so each square is counted once |
+| [4](https://adventofcode.com/2026/day/4) | ⭐ | ⭐ | Perilous Pier — length k works iff each column `i % k` has at most one known color; P2 only compares neighbor chunks, which misses `r??g` but passed on this input |
 
 ## Running Solutions
 
