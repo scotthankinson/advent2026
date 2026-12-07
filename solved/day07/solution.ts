@@ -183,7 +183,7 @@ function part2(): object {
     // -- known M between unknown A & B
     // -- matching offsets A->C & B->D (same vector)
     // -- unknown D between C & D
-    // -- THEN calc D from D = A + v (A, B, C, D all cancel)
+    // -- THEN calc E from E = M + v (A, B, C, D all cancel)
     for (const M of Object.keys(instructions)) {
       if (!(M in facts)) continue;
       for (const bt of instructions[M].filter(d => d.type === "between")) {
