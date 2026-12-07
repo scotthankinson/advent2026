@@ -33,6 +33,7 @@ advent2026/
 | [4](https://adventofcode.com/2026/day/4) | ⭐ | ⭐ | Perilous Pier — length k works iff each column `i % k` has at most one known color; P2 only compares neighbor chunks, which misses `r??g` but passed on this input |
 | [5](https://adventofcode.com/2026/day/5) | ⭐ | ⭐ | Brute-forced P2: DFS over press sequences, pruning any prefix whose display repeats or overflows 4 digits; ~6×/length, input converged at length 12 in ~12 min (state-based search over ≤10k displays would be ms) |
 | [6](https://adventofcode.com/2026/day/6) | ⭐ | ⭐ | Obscured Airfield — center = farthest from any corner (multi-source BFS); P2 places lights with Manhattan "rings" from known points, but rings overlap along diagonals, so the center was disambiguated by which candidate lets all 4 corners place (hand-picked index on real input) |
+| [7](https://adventofcode.com/2026/day/7) | ⭐ | ⭐ | Lava Flows — fixed-point resolver; P2 keeps duplicate definitions and adds reversed vectors, between reflections, proven aliases as `+0,+0` vectors, and parallelogram closure (known midpoint + matching offsets ⇒ far midpoint = M + v) to reach X; see `parallelogram_example.json` |
 
 ## Running Solutions
 

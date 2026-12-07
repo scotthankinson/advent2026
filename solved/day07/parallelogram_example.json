@@ -1,0 +1,8 @@
+{
+    "WhatIsThis": "example of how to spot the parallelogram (from unsolved equations sorted by known values)",
+    "HowItWorks": "PTMWNW is known and sits halfway between FGTJW and GC. Both ends step off by the same offset (+152,-221): FGTJW->QTMQ, and GC->TGF (that line is written in reverse, so the signs look flipped). JQVF is between the two far points, so JQVF = PTMWNW + (152,-221). FGTJW, GC, QTMQ and TGF all cancel.",
+    "PTMWNW": [ { "unknowns": 2, "value": "PTMWNW is between FGTJW and GC", "known": ["PTMWNW"] } ],
+    "QTMQ":   [ { "unknowns": 2, "value": "QTMQ is +152,-221 from FGTJW", "known": [] } ],
+    "GC":     [ { "unknowns": 2, "value": "GC is -152,+221 from TGF", "known": [] } ],
+    "JQVF":   [ { "unknowns": 3, "value": "JQVF is between TGF and QTMQ", "known": [] } ]
+}
