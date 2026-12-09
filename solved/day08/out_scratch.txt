@@ -1,0 +1,94 @@
+// FINAL STEP: 14,142,136
+//   password at offset 1,749,874 (pos 10^14 + 60) in the 14,142,136-char segment just added, 
+//      final 12,392,254 is just noise
+//
+// NOT just noise -- 1,749,874 is pre, 8 is password length, 12,392,254 is post, length of segment is 14,142,136 (and the step we're on, N-1)
+// reflections slide BACKWARDS from the end while streaks slide FORWARDS as the end grows
+// password reflection should START at length 14,142,135 + 12,392,254 = 26,534,389
+
+
+
+n=98 -- straddle, 
+
+n=99 -- predicts through n=108 should be 0 pre 10 post
+Step: 18
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacb
+                 ^^^^^^^^^^^^^^^^^^                                                                                                                           vvvvvvvvvvvvvvvvvv
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacbedcbedccaacbedceac
+                                                                                                                                                              ********
+{
+  password: 'edcbedcc',
+  reflection: 'ccdebcde',       10 pre 0 post, 18 length
+  seed: 'abcde',
+  passwordStart: 159,
+  passwordLength: 8,
+  straddles: false,
+  reflectionStartsAt: 27
+}
+
+
+n=100
+Step: 18
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacb
+                 ^^^^^^^^^^^^^^^^^^                                                                                                                           vvvvvvvvvvvvvvvvvv
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacbedcbedccaacbedceac
+                                                                                                                                                               ********
+Part 2: dcbedcca
+    1 pre 9 post
+Part 2 reversed: accdebcd     9 pre 1 post, 18 length
+
+n=108 - 0 pre 10 post confirmed
+n=109 interesting case -- -1 offset from the copy region
+n=113 straddle
+n=114 straddle
+n=115 straddle
+n=116 straddle
+n=117
+Step: 19
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacbedcbedccaacbedceac
+                  ^^^^^^^^^^^^^^^^^^^                                                                                                                                           vvvvvvvvvvvvvvvvvvv
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacbedcbedccaacbedceaccaedcbedccaacbedcea
+                                                                                                                                                                                ********
+{
+  password: 'caedcbed',
+  reflection: 'debcdeac', 11 pre 0 post
+  seed: 'abcde',
+  passwordStart: 177,
+  passwordLength: 8,
+  straddles: false,
+  reflectionStartsAt: 29
+}
+
+
+n=999
+Step: 46
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacbedcbedccaacbedceaccaedcbedccaacbedceadccaedcbedccaacbedcebedccaedcbedccaacbedcebbedccaedcbedccaacbededebbedccaedcbedccaacbecaedebbedccaedcbedccaacbdccaedebbedccaedcbedccaacaedccaedebbedccaedcbedccaabcaedccaedebbedccaedcbedccadebcaedccaedebbedccaedcbedccaedebcaedccaedebbedccaedcbedcccaedebcaedccaedebbedccaedcbedcdccaedebcaedccaedebbedccaedcbeaecdccaedebcaedccaedebbedccaedcbbcaecdccaedebcaedccaedebbedccaedcdebcaecdccaedebcaedccaedebbedccaedaedebcaecdccaedebcaedccaedebbedccaeccaedebcaecdccaedebcaedccaedebbedccadeccaedebcaecdccaedebcaedccaedebbedccecdeccaedebcaecdccaedebcaedccaedebbedccaecdeccaedebcaecdccaedebcaedccaedebbedebcaecdeccaedebcaecdccaedebcaedccaedebbeedebcaecdeccaedebcaecdccaedebcaedccaedebbcaedebcaecdeccaedebcaecdccaedebcaedccaedebbccaedebcaecdeccaedebcaecdccaedebcaedccaededebccaedebcaecdeccaedebcaecdccaedebcaedccaedecdebccaedebcaecdeccaedebcaecdccaedebcaedccae
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacbedcbedccaacbedceaccaedcbedccaacbedceadccaedcbedccaacbedcebedccaedcbedccaacbedcebbedccaedcbedccaacbededebbedccaedcbedccaacbecaedebbedccaedcbedccaacbdccaedebbedccaedcbedccaacaedccaedebbedccaedcbedccaabcaedccaedebbedccaedcbedccadebcaedccaedebbedccaedcbedccaedebcaedccaedebbedccaedcbedcccaedebcaedccaedebbedccaedcbedcdccaedebcaedccaedebbedccaedcbeaecdccaedebcaedccaedebbedccaedcbbcaecdccaedebcaedccaedebbedccaedcdebcaecdccaedebcaedccaedebbedccaedaedebcaecdccaedebcaedccaedebbedccaeccaedebcaecdccaedebcaedccaedebbedccadeccaedebcaecdccaedebcaedccaedebbedccecdeccaedebcaecdccaedebcaedccaedebbedccaecdeccaedebcaecdccaedebcaedccaedebbedebcaecdeccaedebcaecdccaedebcaedccaedebbeedebcaecdeccaedebcaecdccaedebcaedccaedebbcaedebcaecdeccaedebcaecdccaedebcaedccaedebbccaedebcaecdeccaedebcaecdccaedebcaedccaededebccaedebcaecdeccaedebcaecdccaedebcaedccaedecdebccaedebcaecdeccaedebcaecdccaedebcaedccaecaecdebccaedebcaecdeccaedebcaecdccaedebcaedcca
+
+reversed 
+20 pre 18 post
+20 + 18 + 8 = 46
+{
+  password: 'deccaede',
+  reflection: 'edeacced',
+  seed: 'abcde',
+  passwordStart: 1059,
+  passwordLength: 8,
+  straddles: false,
+  reflectionStartsAt: 65
+}
+
+
+n=1000
+Step: 46
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacbedcbedccaacbedceaccaedcbedccaacbedceadccaedcbedccaacbedcebedccaedcbedccaacbedcebbedccaedcbedccaacbededebbedccaedcbedccaacbecaedebbedccaedcbedccaacbdccaedebbedccaedcbedccaacaedccaedebbedccaedcbedccaabcaedccaedebbedccaedcbedccadebcaedccaedebbedccaedcbedccaedebcaedccaedebbedccaedcbedcccaedebcaedccaedebbedccaedcbedcdccaedebcaedccaedebbedccaedcbeaecdccaedebcaedccaedebbedccaedcbbcaecdccaedebcaedccaedebbedccaedcdebcaecdccaedebcaedccaedebbedccaedaedebcaecdccaedebcaedccaedebbedccaeccaedebcaecdccaedebcaedccaedebbedccadeccaedebcaecdccaedebcaedccaedebbedccecdeccaedebcaecdccaedebcaedccaedebbedccaecdeccaedebcaecdccaedebcaedccaedebbedebcaecdeccaedebcaecdccaedebcaedccaedebbeedebcaecdeccaedebcaecdccaedebcaedccaedebbcaedebcaecdeccaedebcaecdccaedebcaedccaedebbccaedebcaecdeccaedebcaecdccaedebcaedccaededebccaedebcaecdeccaedebcaecdccaedebcaedccaedecdebccaedebcaecdeccaedebcaecdccaedebcaedccae
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeaccedceacbedeaccbedceacbedeaaacbedceacbedeccaacbedceacbededccaacbedceacbecbedccaacbedceacbedcbedccaacbedceaccaedcbedccaacbedceadccaedcbedccaacbedcebedccaedcbedccaacbedcebbedccaedcbedccaacbededebbedccaedcbedccaacbecaedebbedccaedcbedccaacbdccaedebbedccaedcbedccaacaedccaedebbedccaedcbedccaabcaedccaedebbedccaedcbedccadebcaedccaedebbedccaedcbedccaedebcaedccaedebbedccaedcbedcccaedebcaedccaedebbedccaedcbedcdccaedebcaedccaedebbedccaedcbeaecdccaedebcaedccaedebbedccaedcbbcaecdccaedebcaedccaedebbedccaedcdebcaecdccaedebcaedccaedebbedccaedaedebcaecdccaedebcaedccaedebbedccaeccaedebcaecdccaedebcaedccaedebbedccadeccaedebcaecdccaedebcaedccaedebbedccecdeccaedebcaecdccaedebcaedccaedebbedccaecdeccaedebcaecdccaedebcaedccaedebbedebcaecdeccaedebcaecdccaedebcaedccaedebbeedebcaecdeccaedebcaecdccaedebcaedccaedebbcaedebcaecdeccaedebcaecdccaedebcaedccaedebbccaedebcaecdeccaedebcaecdccaedebcaedccaededebccaedebcaecdeccaedebcaecdccaedebcaedccaedecdebccaedebcaecdeccaedebcaecdccaedebcaedccaecaecdebccaedebcaecdeccaedebcaecdccaedebcaedcca
+
+Part 2: eccaedeb
+    19 pre 19 post
+Part 2 reversed: bedeacce
+    19 pre 19 post
+
+    19 + 19 + 8 = 46
