@@ -36,6 +36,7 @@ advent2026/
 | [7](https://adventofcode.com/2026/day/7) | ⭐ | ⭐ | Lava Flows — fixed-point resolver; P2 keeps duplicate definitions and adds reversed vectors, between reflections, proven aliases as `+0,+0` vectors, and parallelogram closure (known midpoint + matching offsets ⇒ far midpoint = M + v) to reach X; see `parallelogram_example.json` |
 | [8](https://adventofcode.com/2026/day/8) | ⭐ | ⭐ | P2 start + 10^14 — characters never move once written, so the password is the reversed copy of the final step's `^` window at 0-based `(N − 1) + post`; only ~26.5M chars to build instead of 10^14; see `out_scratch.txt` |
 | [9](https://adventofcode.com/2026/day/9) | ⭐ | ⭐ | Peaceful Parlor — minesweeper-style fixed-point resolver tracking `open` (could connect) vs `locked` (points at me) per tile; P2 DFS branches on one most-constrained tile, re-runs the P1 resolver per guess, and prunes dead tiles plus any loop that closes before covering every non-`#` tile |
+| [10](https://adventofcode.com/2026/day/10) | ⭐ | ⭐ | Icy Expanse — every robot is sealed in its own chamber with one shelter, so P1 is a BFS per robot; P2 broadcast is A* over the tuple of robot positions (rank = moves + farthest robot's shelter distance, flooded from shelters), visited on positions; children must carry their *own* rank or the visited set locks in longer paths (31→30, 441→439) |
 
 ## Running Solutions
 
